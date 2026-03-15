@@ -5,9 +5,20 @@ import { useLang } from '../lib/language';
 import { api } from '../lib/api';
 import type { BlogPost } from '../lib/api';
 
+const categoryLabels: Record<string, { ar: string; fr: string }> = {
+  electronics: { ar: 'إلكترونيات', fr: 'Électronique' },
+  guide: { ar: 'دليل', fr: 'Guide' },
+  fashion: { ar: 'موضة', fr: 'Mode' },
+  beauty: { ar: 'جمال', fr: 'Beauté' },
+  home: { ar: 'منزل', fr: 'Maison' },
+  health: { ar: 'صحة', fr: 'Santé' },
+  sports: { ar: 'رياضة', fr: 'Sport' },
+  baby: { ar: 'أطفال', fr: 'Bébé' },
+};
+
 export default function BlogDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { t, isAr } = useLang();
+  const { t, isAr, lang } = useLang();
   const [post, setPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
   const BackArrow = isAr ? ArrowRight : ArrowLeft;
@@ -49,7 +60,7 @@ export default function BlogDetailPage() {
           {/* Header */}
           <div className="mb-6">
             <span className="bg-navy-tint text-navy-deep text-xs font-cairo font-medium px-3 py-1 rounded-full">
-              {post.category}
+              {categoryLabels[post.category]?.[lang] || post.category}
             </span>
             <h1 className="font-cairo font-bold text-2xl md:text-3xl text-ink-dark mt-4 leading-snug">
               {title}

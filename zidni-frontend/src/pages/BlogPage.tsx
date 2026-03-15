@@ -4,8 +4,19 @@ import { useLang } from '../lib/language';
 import { api } from '../lib/api';
 import type { BlogPost } from '../lib/api';
 
+const categoryLabels: Record<string, { ar: string; fr: string }> = {
+  electronics: { ar: 'إلكترونيات', fr: 'Électronique' },
+  guide: { ar: 'دليل', fr: 'Guide' },
+  fashion: { ar: 'موضة', fr: 'Mode' },
+  beauty: { ar: 'جمال', fr: 'Beauté' },
+  home: { ar: 'منزل', fr: 'Maison' },
+  health: { ar: 'صحة', fr: 'Santé' },
+  sports: { ar: 'رياضة', fr: 'Sport' },
+  baby: { ar: 'أطفال', fr: 'Bébé' },
+};
+
 export default function BlogPage() {
-  const { t, isAr } = useLang();
+  const { t, isAr, lang } = useLang();
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -57,7 +68,7 @@ export default function BlogPage() {
                   <div className="p-4" dir={isAr ? 'rtl' : 'ltr'}>
                     <div className="flex items-center gap-2 mb-2">
                       <span className="bg-navy-tint text-navy-deep text-[10px] font-cairo font-medium px-2 py-0.5 rounded-full">
-                        {post.category}
+                        {categoryLabels[post.category]?.[lang] || post.category}
                       </span>
                       <span className="text-[10px] font-cairo text-ink-light">{post.date}</span>
                     </div>

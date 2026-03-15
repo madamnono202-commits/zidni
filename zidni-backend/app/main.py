@@ -217,7 +217,7 @@ async def get_admin_stats():
     total_orders = len(ORDERS)
     total_revenue = sum(o["total"] for o in ORDERS)
     pending_orders = len([o for o in ORDERS if o["status"] == "pending"])
-    completed_orders = len([o for o in ORDERS if o["status"] == "completed"])
+    completed_orders = len([o for o in ORDERS if o["status"] == "delivered"])
     return {
         "total_orders": total_orders,
         "total_revenue": total_revenue,
