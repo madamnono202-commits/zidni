@@ -29,10 +29,10 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               {[
-                { label: t('من نحن', 'Qui sommes-nous'), path: '/' },
-                { label: t('سياسة الخصوصية', 'Politique de confidentialité'), path: '/' },
-                { label: t('شروط الاستخدام', 'Conditions d\'utilisation'), path: '/' },
-                { label: t('اتصل بنا', 'Contactez-nous'), path: '/' },
+                { label: t('من نحن', 'Qui sommes-nous'), path: '/about' },
+                { label: t('سياسة الخصوصية', 'Politique de confidentialité'), path: '/privacy' },
+                { label: t('شروط الاستخدام', 'Conditions d\'utilisation'), path: '/terms' },
+                { label: t('اتصل بنا', 'Contactez-nous'), path: '/contact' },
               ].map((link, i) => (
                 <li key={i}>
                   <Link to={link.path} className="text-xs font-cairo hover:text-white transition-colors">
@@ -71,7 +71,7 @@ export default function Footer() {
               {t('خدمة العملاء', 'Service client')}
             </h4>
             <ul className="space-y-2">
-              <li className="text-xs font-cairo">{t('واتساب: 06XXXXXXXX', 'WhatsApp: 06XXXXXXXX')}</li>
+              <li className="text-xs font-cairo">{t('واتساب', 'WhatsApp')}: <a href="https://wa.me/212600000000" className="hover:text-white transition-colors">+212 6XX-XXXXXX</a></li>
               <li className="text-xs font-cairo">{t('البريد: info@zidni.ma', 'Email: info@zidni.ma')}</li>
               <li className="text-xs font-cairo">{t('ساعات العمل: 9ص - 9م', 'Horaires: 9h - 21h')}</li>
             </ul>
@@ -86,7 +86,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-2">
           <p className="text-[11px] font-cairo text-white/50">
-            {t('جميع الحقوق محفوظة © 2025 زيدني', '© 2025 Zidni. Tous droits réservés.')}
+            {t('جميع الحقوق محفوظة © 2026 زيدني', '© 2026 Zidni. Tous droits réservés.')}
           </p>
           <p className="text-[11px] font-cairo text-white/50">
             {t('دفع عند الاستلام · شحن لجميع مدن المغرب', 'Paiement à la livraison · Livraison dans toutes les villes du Maroc')}

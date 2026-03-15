@@ -79,8 +79,8 @@ export default function ChatBot() {
               <div key={i} className={`flex ${msg.isUser ? (isAr ? 'justify-start' : 'justify-end') : (isAr ? 'justify-end' : 'justify-start')}`}>
                 <div className={`max-w-[80%] px-3 py-2 text-[13px] font-cairo leading-relaxed ${
                   msg.isUser
-                    ? 'bg-navy-deep text-white rounded-xl rounded-bl-none'
-                    : 'bg-border-light text-ink-mid rounded-xl rounded-br-none'
+                    ? `bg-navy-deep text-white rounded-xl ${isAr ? 'rounded-br-none' : 'rounded-bl-none'}`
+                    : `bg-border-light text-ink-mid rounded-xl ${isAr ? 'rounded-bl-none' : 'rounded-br-none'}`
                 }`}>
                   {msg.text}
                 </div>
